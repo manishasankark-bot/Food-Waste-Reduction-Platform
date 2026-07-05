@@ -1,0 +1,385 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Waste Reduction Platform</title>
+  <style>
+    :root {
+      --green: #2e8b57;
+      --green-dark: #20613f;
+      --green-soft: #eaf7ef;
+      --text: #163124;
+      --muted: #5f6f66;
+      --white: #ffffff;
+      --shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: linear-gradient(135deg, #f7fff9 0%, #eefbf2 100%);
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    header {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(46, 139, 87, 0.12);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--green-dark);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--green);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--green);
+      color: var(--green-dark);
+      background: white;
+    }
+
+    .hero-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.7rem;
+      color: var(--green-dark);
+    }
+
+    .stats {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .stat-item {
+      background: var(--green-soft);
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 2rem 0 3rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-title h2 {
+      margin: 0 0 0.5rem;
+      color: var(--green-dark);
+      font-size: 1.8rem;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      color: var(--green-dark);
+      margin-top: 0;
+    }
+
+    .how-it-works {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .step {
+      background: linear-gradient(145deg, #ffffff, #f2fff6);
+      border: 1px solid #dff4e6;
+      border-radius: 18px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .step .num {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 0.8rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .impact {
+      background: var(--green-dark);
+      color: white;
+      border-radius: 28px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .impact-item strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 2rem 0 3.5rem;
+    }
+
+    .cta-box {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: inline-block;
+      width: min(760px, 100%);
+    }
+
+    footer {
+      padding: 1.2rem 0 2rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .cards,
+      .how-it-works,
+      .impact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding-top: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">🍽️ Food Waste Reduction Platform</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#how">How It Works</a>
+        <a href="#impact">Impact</a>
+        <a href="#join">Join Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <h1>Turn surplus food into hope for people and planet.</h1>
+        <p>
+          Our platform connects restaurants, hostels, and NGOs in one smart ecosystem to rescue excess food,
+          reduce waste, and deliver meals to those who need them most.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">Get Started</a>
+          <a class="btn btn-secondary" href="#about">Explore Platform</a>
+        </div>
+        <div class="stats">
+          <div class="stat-item"><span>Meals redirected</span><strong>12K+</strong></div>
+          <div class="stat-item"><span>Food waste reduced</span><strong>40%</strong></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Why this matters</h3>
+        <p>
+          Every day, edible food is thrown away while communities struggle with hunger. This platform creates a simple,
+          fast, and transparent way to close that gap.
+        </p>
+        <ul>
+          <li>Real-time surplus food alerts</li>
+          <li>Verified NGO pickup coordination</li>
+          <li>Impact tracking and sustainability reports</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="section-title">
+        <h2>Built for a smarter food rescue network</h2>
+        <p>One platform for every partner in the food recovery journey.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Restaurants</h3>
+          <p>List surplus meals quickly and schedule pickups with trusted NGOs and community partners.</p>
+        </article>
+        <article class="card">
+          <h3>Hostels</h3>
+          <p>Share prepared food that would otherwise be discarded and support nearby welfare initiatives.</p>
+        </article>
+        <article class="card">
+          <h3>NGOs</h3>
+          <p>Receive timely alerts, coordinate rescue routes, and ensure food reaches vulnerable communities.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="container">
+      <div class="section-title">
+        <h2>How the platform works</h2>
+        <p>Simple steps to reduce waste and increase impact.</p>
+      </div>
+      <div class="how-it-works">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Post surplus food</h3>
+          <p>Restaurants and hostels upload food availability with quantity and pickup timing.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Match with NGOs</h3>
+          <p>The system notifies nearby verified organizations for fast and reliable redistribution.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Track impact</h3>
+          <p>Everyone can monitor meals rescued, waste prevented, and community impact in real time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact" class="container">
+      <div class="impact">
+        <div class="impact-item">
+          <strong>1.2T</strong>
+          <span>Food waste avoided globally each year</span>
+        </div>
+        <div class="impact-item">
+          <strong>85%</strong>
+          <span>Faster redistribution through smart matching</span>
+        </div>
+        <div class="impact-item">
+          <strong>300+</strong>
+          <span>Community partners connected</span>
+        </div>
+        <div class="impact-item">
+          <strong>24/7</strong>
+          <span>Emergency food rescue support</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="container cta">
+      <div class="cta-box">
+        <h2>Join the movement to save food and serve communities</h2>
+        <p>Whether you are a restaurant, hostel, or NGO, this platform helps you make a measurable difference.</p>
+        <a class="btn btn-primary" href="mailto:hello@foodrescue.com">Partner With Us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Food Waste Reduction Platform. Building cleaner communities through smarter food sharing.</div>
+  </footer>
+</body>
+</html>
